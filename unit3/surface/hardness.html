@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>礦物硬度｜地表組成</title>
+<link rel="stylesheet" href="surface.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html">🪨 礦物硬度</a>
+  <a class="chip" href="index.html">四個操作</a>
+  <a class="chip" href="../../index.html">回首頁</a>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <span class="badge">第三段 · 地表組成</span>
+    <h1>礦物誰比較硬？</h1>
+    <p class="lead">岩石是由礦物組成的。一種岩石裡可以只有一種礦物，也可以有很多種。</p>
+    <svg class="granite" viewBox="0 0 520 150" role="img" aria-label="花崗岩裡有石英、長石和雲母">
+      <rect x="8" y="16" width="250" height="118" rx="18" fill="#d9d3cc" stroke="#8d837a" stroke-width="3"/>
+      <circle cx="58" cy="62" r="22" fill="#f7d5e4"/>
+      <circle cx="108" cy="88" r="18" fill="#f3c6da"/>
+      <rect x="150" y="40" width="40" height="28" rx="6" fill="#f4e4d4"/>
+      <rect x="168" y="72" width="36" height="24" rx="6" fill="#e7cbb8"/>
+      <ellipse cx="70" cy="104" rx="16" ry="10" fill="#4a4a4a"/>
+      <ellipse cx="200" cy="52" rx="14" ry="9" fill="#3d3d3d"/>
+      <text x="280" y="48" fill="#1a6b9a" font-size="20" font-weight="700">花崗岩裡看得到</text>
+      <text x="280" y="80" fill="#2c3e50" font-size="18">粉紅、透明的是石英</text>
+      <text x="280" y="106" fill="#2c3e50" font-size="18">肉紅色的多半是長石</text>
+      <text x="280" y="132" fill="#2c3e50" font-size="18">黑色亮亮的是雲母</text>
+    </svg>
+    <p>石灰岩則主要是方解石。先會分辨礦物，才看得懂岩石。</p>
+  </section>
+
+  <section class="task" id="lab">
+    <h2>1. 互相刻劃</h2>
+    <p>先點「拿來刻的」，再點「被刻的」。硬度比較大的，才會留下刮痕。</p>
+    <p class="hint">礦物跟礦物也可以互刻。工具（虛線框）是幫忙比較的，不用排進下面的順序。真的做實驗時，要刻出刮不掉的痕跡才算；粉末一擦就掉，不算刮痕。</p>
+    <h3>礦物</h3>
+    <div class="pick-grid" id="mineralGrid"></div>
+    <h3 style="margin-top:16px">工具</h3>
+    <div class="tool-grid pick-grid" id="toolGrid"></div>
+    <p id="now" class="hook" style="margin-top:14px">先點一個拿來刻的。</p>
+    <div class="stage" id="stage" aria-hidden="true">
+      <div class="stage-item" id="stageA"><span class="swatch"></span><span class="sn">？</span></div>
+      <div class="stage-verb">刻</div>
+      <div class="stage-item" id="stageB"><span class="swatch"></span><span class="sn">？</span><span class="markline"></span></div>
+    </div>
+    <div id="banner" class="banner" role="status"></div>
+    <h3 style="margin-top:16px">刻劃紀錄</h3>
+    <ul class="log" id="log"></ul>
+  </section>
+
+  <section class="task" id="rankBox">
+    <h2>2. 由軟排到硬</h2>
+    <p>最上面最軟，最下面最硬。按住「拖」上下移動，或按「上」「下」。</p>
+    <div class="soft-hard"><span>↑ 最軟</span><span>最硬 ↓</span></div>
+    <ul class="rank" id="rank"></ul>
+    <div class="btn-row">
+      <button type="button" class="btn-primary" id="checkRank">檢查順序</button>
+      <button type="button" class="btn-ghost" id="reshuffle">重新排</button>
+      <button type="button" class="btn-ghost" id="hintBtn">卡關提示</button>
+    </div>
+    <div class="feedback" id="rankFb" role="status"></div>
+    <p class="why" id="hintBox" hidden>先用指甲刻每一種礦物，再換銅板、鐵釘、玻璃。刮得出痕跡，表示拿來刻的比較硬。指甲刻得動滑石，刻不動方解石；石英可以刻玻璃。</p>
+    <button type="button" class="btn-warn" id="showOrder" hidden style="margin-top:10px">看正確順序</button>
+    <div class="note" id="rankNote" hidden></div>
+  </section>
+
+  <nav class="footer-links">
+    <a class="btn btn-ghost" href="index.html">回四個操作</a>
+    <a class="btn btn-ok" href="weathering.html">下一個：風化與土壤</a>
+  </nav>
+  <p class="privacy">不用登入。作答只留在畫面上，不會記錄姓名，也不會送出。</p>
+</main>
+<script src="surface.js"></script>
+<script>
+(function () {
+  var MINERALS = [
+    { id: "talc", name: "滑石", h: 1, sub: "滑滑的、常是淡綠色" },
+    { id: "calcite", name: "方解石", h: 3, sub: "白色，石灰岩的主要成分" },
+    { id: "fluorite", name: "螢石", h: 4, sub: "常常是紫色晶體" },
+    { id: "apatite", name: "磷灰石", h: 5, sub: "常常是綠色的" },
+    { id: "quartz", name: "石英", h: 7, sub: "透明或白色，水晶就是它" }
+  ];
+  var TOOLS = [
+    { id: "nail", name: "指甲", h: 2.5, sub: "我們的指甲" },
+    { id: "coin", name: "銅板", h: 3.5, sub: "銅做的硬幣" },
+    { id: "iron", name: "鐵釘", h: 4.5, sub: "鐵做的釘子" },
+    { id: "glass", name: "玻璃", h: 5.5, sub: "窗戶上的玻璃" }
+  ];
+  var CORRECT = ["talc", "calcite", "fluorite", "apatite", "quartz"];
+  var byId = {};
+  MINERALS.concat(TOOLS).forEach(function (item) { byId[item.id] = item; });
+
+  var mineralOrder = ["quartz", "talc", "apatite", "calcite", "fluorite"];
+  var toolOrder = ["glass", "nail", "iron", "coin"];
+
+  function buttonFor(item, kind) {
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "pick" + (kind === "tool" ? " tool" : "");
+    btn.id = "item-" + item.id;
+    btn.dataset.id = item.id;
+    btn.setAttribute("aria-pressed", "false");
+    btn.innerHTML = '<span class="swatch ' + item.id + '" aria-hidden="true"></span><span class="name">' + item.name + "</span><span class=\"sub\">" + item.sub + "</span>";
+    btn.addEventListener("click", function () { onPick(item.id); });
+    return btn;
+  }
+
+  var mineralGrid = document.getElementById("mineralGrid");
+  var toolGrid = document.getElementById("toolGrid");
+  mineralOrder.forEach(function (id) { mineralGrid.appendChild(buttonFor(byId[id], "mineral")); });
+  toolOrder.forEach(function (id) { toolGrid.appendChild(buttonFor(byId[id], "tool")); });
+
+  var rank = document.getElementById("rank");
+  MINERALS.forEach(function (item) {
+    var li = document.createElement("li");
+    li.dataset.id = item.id;
+    li.innerHTML = '<span class="grab" aria-hidden="true">拖</span><span class="label">' + item.name + '</span><button type="button" class="btn-ghost move" data-dir="-1" aria-label="把' + item.name + '往上移">上</button><button type="button" class="btn-ghost move" data-dir="1" aria-label="把' + item.name + '往下移">下</button>';
+    rank.appendChild(li);
+  });
+  var sorter = Surface.bindReorder(rank);
+  sorter.shuffle(CORRECT);
+
+  var held = null;
+  var fails = 0;
+  var banner = document.getElementById("banner");
+  var now = document.getElementById("now");
+  var log = document.getElementById("log");
+  var tries = [];
+
+  function paintStage(a, b, hit) {
+    ["stageA", "stageB"].forEach(function (id, i) {
+      var item = i === 0 ? a : b;
+      var box = document.getElementById(id);
+      box.classList.toggle("hit", i === 1 && hit);
+      if (i === 1 && !hit) box.classList.remove("hit");
+      var sw = box.querySelector(".swatch");
+      sw.className = "swatch" + (item ? " " + item.id : "");
+      box.querySelector(".sn").textContent = item ? item.name : "？";
+    });
+    if (b && hit) {
+      var boxB = document.getElementById("stageB");
+      boxB.classList.remove("hit");
+      void boxB.offsetWidth;
+      boxB.classList.add("hit");
+    }
+  }
+
+  function renderHeld() {
+    document.querySelectorAll(".pick").forEach(function (btn) {
+      var on = btn.dataset.id === held;
+      btn.classList.toggle("holding", on);
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    if (!held) {
+      now.textContent = "先點一個拿來刻的。";
+      return;
+    }
+    now.textContent = "拿著「" + byId[held].name + "」。再點一個被刻的。點同一個可以取消。";
+  }
+
+  function say(kind, text) {
+    banner.className = "banner show " + kind;
+    banner.textContent = text;
+  }
+
+  function onPick(id) {
+    if (!held) {
+      held = id;
+      renderHeld();
+      return;
+    }
+    if (held === id) {
+      held = null;
+      renderHeld();
+      say("info", "已取消。再點一個拿來刻的。");
+      return;
+    }
+    scratch(held, id);
+    held = null;
+    renderHeld();
+  }
+
+  function scratch(aId, bId) {
+    var a = byId[aId];
+    var b = byId[bId];
+    var hit = a.h > b.h;
+    paintStage(a, b, hit);
+    if (hit) {
+      say("scratch", "有刮痕！" + a.name + "比" + b.name + "硬。");
+    } else {
+      say("noscratch", "沒有刮痕。" + a.name + "沒有比" + b.name + "硬。");
+    }
+    tries.unshift(a.name + " 刻 " + b.name + " → " + (hit ? "有刮痕" : "沒有刮痕"));
+    log.innerHTML = "";
+    tries.slice(0, 6).forEach(function (line) {
+      var li = document.createElement("li");
+      li.textContent = line;
+      log.appendChild(li);
+    });
+  }
+
+  function successText(lead) {
+    return lead + "由軟到硬是：滑石 → 方解石 → 螢石 → 磷灰石 → 石英。大約的莫氏硬度：滑石 1、方解石 3、螢石 4、磷灰石 5、石英 7，數字愈大愈硬。用來比較的工具大約是指甲 2.5、銅板 3.5、鐵釘 4.5、玻璃 5.5。所以指甲刻得動滑石、刻不動方解石；銅板刻得動方解石、刻不動螢石；鐵釘刻得動螢石、刻不動磷灰石；玻璃刻得動磷灰石、刻不動石英。石英還可以在玻璃上留下刮痕。岩石是由礦物組成的，同一塊岩石裡的礦物硬度可以不一樣，像花崗岩裡就有很硬的石英，也有比較軟的雲母。";
+  }
+
+  document.getElementById("checkRank").addEventListener("click", function () {
+    var current = sorter.order();
+    var fb = document.getElementById("rankFb");
+    var note = document.getElementById("rankNote");
+    if (current.join(",") === CORRECT.join(",")) {
+      Surface.showFeedback(fb, "ok", "排對了！");
+      note.hidden = false;
+      note.textContent = successText("你排出正確的硬度順序。");
+      return;
+    }
+    fails += 1;
+    var index = {};
+    CORRECT.forEach(function (id, i) { index[id] = i; });
+    var msg = "順序還不對。";
+    for (var i = 0; i < current.length - 1; i++) {
+      if (index[current[i]] > index[current[i + 1]]) {
+        msg = byId[current[i + 1]].name + "比" + byId[current[i]].name + "軟，要排在更上面。用比較軟的去刻" + byId[current[i]].name + "，應該刮不出痕跡。";
+        break;
+      }
+    }
+    Surface.showFeedback(fb, "bad", msg);
+    note.hidden = true;
+    if (fails >= 2) document.getElementById("showOrder").hidden = false;
+  });
+
+  document.getElementById("reshuffle").addEventListener("click", function () {
+    sorter.shuffle(CORRECT);
+    document.getElementById("rankFb").className = "feedback";
+    document.getElementById("rankNote").hidden = true;
+  });
+
+  document.getElementById("hintBtn").addEventListener("click", function () {
+    document.getElementById("hintBox").hidden = false;
+  });
+
+  document.getElementById("showOrder").addEventListener("click", function () {
+    sorter.setOrder(CORRECT);
+    var fb = document.getElementById("rankFb");
+    Surface.showFeedback(fb, "info", "正確順序在上面。");
+    var note = document.getElementById("rankNote");
+    note.hidden = false;
+    note.textContent = successText("正確順序是這樣。");
+  });
+
+  renderHeld();
+})();
+</script>
+<noscript>請開啟瀏覽器的 JavaScript，才能操作刻劃。</noscript>
+</body>
+</html>

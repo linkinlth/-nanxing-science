@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>單元統整｜地表組成</title>
+<link rel="stylesheet" href="surface.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html">🔁 單元統整</a>
+  <a class="chip" href="index.html">四個操作</a>
+  <a class="chip" href="../../index.html">回首頁</a>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <span class="badge">第三單元 · 統整</span>
+    <h1>從岩石到沉積岩</h1>
+    <p class="lead">岩石風化之後，再被侵蝕、搬運、堆積，最後可以變成沉積岩。河流和海岸，也是同一套作用。</p>
+    <div class="btn-row">
+      <a class="btn btn-ghost" href="#cycle">1 排循環</a>
+      <a class="btn btn-ghost" href="#land">2 配地形</a>
+      <a class="btn btn-ghost" href="#quiz">3 自我檢測</a>
+    </div>
+  </section>
+
+  <section class="task" id="cycle">
+    <h2>1. 把循環排好</h2>
+    <p>最上面最先發生。按住「拖」上下移動，或按「上」「下」。</p>
+    <ul class="rank" id="rank">
+      <li data-id="rock"><span class="grab">拖</span><span class="label">堅硬的岩石</span><button type="button" class="btn-ghost move" data-dir="-1" aria-label="往上">上</button><button type="button" class="btn-ghost move" data-dir="1" aria-label="往下">下</button></li>
+      <li data-id="weather"><span class="grab">拖</span><span class="label">風化成碎屑</span><button type="button" class="btn-ghost move" data-dir="-1" aria-label="往上">上</button><button type="button" class="btn-ghost move" data-dir="1" aria-label="往下">下</button></li>
+      <li data-id="erode"><span class="grab">拖</span><span class="label">被侵蝕，離開原地</span><button type="button" class="btn-ghost move" data-dir="-1" aria-label="往上">上</button><button type="button" class="btn-ghost move" data-dir="1" aria-label="往下">下</button></li>
+      <li data-id="carry"><span class="grab">拖</span><span class="label">被水搬運</span><button type="button" class="btn-ghost move" data-dir="-1" aria-label="往上">上</button><button type="button" class="btn-ghost move" data-dir="1" aria-label="往下">下</button></li>
+      <li data-id="deposit"><span class="grab">拖</span><span class="label">堆積下來</span><button type="button" class="btn-ghost move" data-dir="-1" aria-label="往上">上</button><button type="button" class="btn-ghost move" data-dir="1" aria-label="往下">下</button></li>
+      <li data-id="sed"><span class="grab">拖</span><span class="label">壓成沉積岩</span><button type="button" class="btn-ghost move" data-dir="-1" aria-label="往上">上</button><button type="button" class="btn-ghost move" data-dir="1" aria-label="往下">下</button></li>
+    </ul>
+    <div class="btn-row">
+      <button type="button" class="btn-primary" id="checkCycle">檢查順序</button>
+      <button type="button" class="btn-ghost" id="reshuffle">重新排</button>
+    </div>
+    <div class="feedback" id="cycleFb" role="status"></div>
+    <p class="note" id="cycleNote" hidden>堆積下來的泥沙，層層壓實就變成沉積岩。化石大多也保存在沉積岩裡。河流上游多半把石頭搬走，下游和海岸則常把細沙堆下來。</p>
+  </section>
+
+  <section class="task" id="land">
+    <h2>2. 河流和海岸</h2>
+    <p>先點一張卡片，再點下面的位置；也可以直接把卡片拖進去。放錯了，再拖回上面。</p>
+    <div class="scene-box">
+      <svg viewBox="0 0 760 250" role="img" aria-label="河道彎曲處，外側水流較急，內側水流較慢">
+        <rect width="760" height="250" fill="#e7f4e4"/>
+        <path d="M0 110 C 120 110, 150 70, 240 70 C 340 70, 350 170, 470 170 C 570 170, 590 130, 760 130" fill="none" stroke="#4fa8d8" stroke-width="34" stroke-linecap="round"/>
+        <path d="M0 110 C 120 110, 150 70, 240 70 C 340 70, 350 170, 470 170 C 570 170, 590 130, 760 130" fill="none" stroke="#b7e4f6" stroke-width="12"/>
+        <polygon points="690,118 724,130 690,142" fill="#1a6b9a"/>
+        <text x="600" y="168" fill="#1a6b9a" font-size="20" font-weight="700">水流方向 →</text>
+        <g>
+          <rect x="168" y="18" width="84" height="36" rx="10" fill="#fff3e6" stroke="#e8913a" stroke-width="2"/>
+          <text x="210" y="42" text-anchor="middle" fill="#8a3b12" font-size="20" font-weight="700">外側</text>
+        </g>
+        <g>
+          <rect x="168" y="108" width="84" height="36" rx="10" fill="#e8f8ee" stroke="#2e9e5b" stroke-width="2"/>
+          <text x="210" y="132" text-anchor="middle" fill="#1a6b3a" font-size="20" font-weight="700">內側</text>
+        </g>
+        <g>
+          <rect x="430" y="196" width="84" height="36" rx="10" fill="#fff3e6" stroke="#e8913a" stroke-width="2"/>
+          <text x="472" y="220" text-anchor="middle" fill="#8a3b12" font-size="20" font-weight="700">外側</text>
+        </g>
+        <g>
+          <rect x="430" y="118" width="84" height="36" rx="10" fill="#e8f8ee" stroke="#2e9e5b" stroke-width="2"/>
+          <text x="472" y="142" text-anchor="middle" fill="#1a6b3a" font-size="20" font-weight="700">內側</text>
+        </g>
+      </svg>
+    </div>
+    <p class="hint">凹岸是彎道外側，水流比較急；凸岸是彎道內側，水流比較慢。記法：凹岸被挖得凹進去，凸岸堆得凸出來。</p>
+    <div class="pool" id="pool">
+      <button type="button" class="chip" data-cat="up">河道窄、水流急，多為大石頭</button>
+      <button type="button" class="chip" data-cat="down">河道寬、水流慢，細泥沙堆成三角洲</button>
+      <button type="button" class="chip" data-cat="cut">彎道外側，水流急，河岸被挖走</button>
+      <button type="button" class="chip" data-cat="point">彎道內側，水流慢，泥沙留在岸邊</button>
+      <button type="button" class="chip" data-cat="cliff">海浪把岩石侵蝕成陡崖</button>
+      <button type="button" class="chip" data-cat="beach">海浪把細沙堆積在岸邊</button>
+    </div>
+    <div class="zones" id="zones">
+      <div class="zone" data-cat="up"><h3>上游</h3></div>
+      <div class="zone" data-cat="down"><h3>下游</h3></div>
+      <div class="zone" data-cat="cut"><h3>凹岸</h3></div>
+      <div class="zone" data-cat="point"><h3>凸岸</h3></div>
+      <div class="zone" data-cat="cliff"><h3>海蝕崖</h3></div>
+      <div class="zone" data-cat="beach"><h3>沙灘</h3></div>
+    </div>
+    <div class="btn-row">
+      <button type="button" class="btn-primary" id="checkLand">檢查配對</button>
+      <button type="button" class="btn-ghost" id="resetLand">重來</button>
+    </div>
+    <div class="feedback" id="landFb" role="status"></div>
+  </section>
+
+  <section class="task" id="quiz">
+    <h2>3. 自我檢測　5 題</h2>
+    <p class="hint">答錯會出現解說，可以再選一次。</p>
+
+    <article class="q-card" data-ok="b" data-okmsg="答對！水流變慢、水量變少，搬不動的泥沙才會堆積下來。">
+      <p class="stem">1. 河水什麼時候比較會把泥沙堆積下來？</p>
+      <div class="options">
+        <button type="button" data-v="a">水流變快、水量又變多的時候</button>
+        <button type="button" data-v="b">水流變慢、水量變少的時候</button>
+        <button type="button" data-v="c">只要在河裡，就一定會堆積</button>
+      </div>
+      <div class="feedback" role="status"></div>
+      <p class="why" hidden>水流變快、水量變多時，河水搬得動更多泥沙，泥沙會被帶走。水流變慢、水量變少，河水力氣變小、搬不動了，泥沙才會沉下來堆積。不是只要有河水就會堆積。</p>
+    </article>
+
+    <article class="q-card" data-ok="c" data-okmsg="答對！最細的泥沙最輕，會被帶得最遠。">
+      <p class="stem">2. 同一條河裡，哪一種顆粒通常會被水帶得最遠？</p>
+      <div class="options">
+        <button type="button" data-v="a">很大的石頭</button>
+        <button type="button" data-v="b">鵝卵石</button>
+        <button type="button" data-v="c">最細的泥沙</button>
+      </div>
+      <div class="feedback" role="status"></div>
+      <p class="why" hidden>顆粒愈大愈重，愈容易先沉下來，所以大石頭多半留在上游。最細的泥沙最輕，最不容易沉，所以被帶得最遠，常常一路到下游或河口。</p>
+    </article>
+
+    <article class="q-card" data-ok="b" data-okmsg="答對！凹岸侵蝕，凸岸堆積。">
+      <p class="stem">3. 河道彎彎的地方，哪一種說法正確？</p>
+      <div class="options">
+        <button type="button" data-v="a">凹岸堆積，凸岸侵蝕</button>
+        <button type="button" data-v="b">凹岸侵蝕，凸岸堆積</button>
+        <button type="button" data-v="c">凹岸和凸岸都只會堆積</button>
+      </div>
+      <div class="feedback" role="status"></div>
+      <p class="why" hidden>凹岸在彎道外側，水流比較急，河岸會被侵蝕、慢慢退後。凸岸在彎道內側，水流比較慢，泥沙會堆積。可以記：凹岸被挖得凹進去，凸岸堆得凸出來。</p>
+    </article>
+
+    <article class="q-card" data-ok="a" data-okmsg="答對！還在原地碎裂，是風化。">
+      <p class="stem">4. 岩石還在原來的地方，因為日晒、雨淋或樹根慢慢碎掉，還沒被水帶走。這主要是？</p>
+      <div class="options">
+        <button type="button" data-v="a">風化</button>
+        <button type="button" data-v="b">搬運</button>
+        <button type="button" data-v="c">堆積</button>
+      </div>
+      <div class="feedback" role="status"></div>
+      <p class="why" hidden>還在原地碎裂，叫風化。碎屑被流水或海浪帶走，才是侵蝕和搬運。被帶到別的地方沉下來，才是堆積。</p>
+    </article>
+
+    <article class="q-card" data-ok="c" data-okmsg="答對！沙灘是海浪把沙子堆積起來的海積地形。">
+      <p class="stem">5. 海岸邊，哪一個主要是海浪堆積出來的？</p>
+      <div class="options">
+        <button type="button" data-v="a">海蝕崖</button>
+        <button type="button" data-v="b">海蝕拱門</button>
+        <button type="button" data-v="c">沙灘</button>
+      </div>
+      <div class="feedback" role="status"></div>
+      <p class="why" hidden>海蝕崖和海蝕拱門是海浪把岩石侵蝕掉形成的。沙灘是海浪把沙子搬來以後堆積起來的，屬於海積地形。</p>
+    </article>
+    <p class="score" aria-live="polite"></p>
+    <p class="note" id="allDone" hidden>五題都答對了。流水會侵蝕、搬運、堆積；凹岸侵蝕、凸岸堆積；最細的泥沙被帶得最遠；水流變慢、水量變少時才容易堆積。</p>
+  </section>
+
+  <nav class="footer-links">
+    <a class="btn btn-ghost" href="fossil.html">上一個：化石形成</a>
+    <a class="btn btn-primary" href="index.html">回四個操作</a>
+  </nav>
+  <p class="privacy">不用登入。作答只留在畫面上，不會記錄姓名，也不會送出。</p>
+</main>
+<script src="surface.js"></script>
+<script>
+(function () {
+  var CORRECT = ["rock", "weather", "erode", "carry", "deposit", "sed"];
+  var NAMES = {
+    rock: "堅硬的岩石",
+    weather: "風化成碎屑",
+    erode: "被侵蝕，離開原地",
+    carry: "被水搬運",
+    deposit: "堆積下來",
+    sed: "壓成沉積岩"
+  };
+  var sorter = Surface.bindReorder(document.getElementById("rank"));
+  sorter.shuffle(CORRECT);
+
+  document.getElementById("checkCycle").addEventListener("click", function () {
+    var current = sorter.order();
+    var fb = document.getElementById("cycleFb");
+    if (current.join(",") === CORRECT.join(",")) {
+      Surface.showFeedback(fb, "ok", "排對了！岩石 → 風化 → 侵蝕 → 搬運 → 堆積 → 沉積岩。");
+      document.getElementById("cycleNote").hidden = false;
+      return;
+    }
+    var index = {};
+    CORRECT.forEach(function (id, i) { index[id] = i; });
+    var msg = "順序還不對。";
+    for (var i = 0; i < current.length - 1; i++) {
+      if (index[current[i]] > index[current[i + 1]]) {
+        msg = "「" + NAMES[current[i + 1]] + "」應該排在「" + NAMES[current[i]] + "」上面。";
+        break;
+      }
+    }
+    Surface.showFeedback(fb, "bad", msg);
+  });
+  document.getElementById("reshuffle").addEventListener("click", function () {
+    sorter.shuffle(CORRECT);
+    document.getElementById("cycleFb").className = "feedback";
+    document.getElementById("cycleNote").hidden = true;
+  });
+
+  var bins = Surface.bindBins(document.getElementById("pool"), document.getElementById("zones"));
+  document.getElementById("checkLand").addEventListener("click", function () {
+    var fb = document.getElementById("landFb");
+    var chips = bins.chips;
+    var left = chips.filter(function (c) { return c.parentElement.id === "pool"; });
+    if (left.length) {
+      Surface.showFeedback(fb, "bad", "還有 " + left.length + " 張卡片沒放進去。");
+      return;
+    }
+    var ok = 0;
+    chips.forEach(function (c) {
+      var zone = c.closest(".zone");
+      var good = zone && zone.dataset.cat === c.dataset.cat;
+      c.classList.toggle("right", good);
+      c.classList.toggle("wrong", !good);
+      if (good) ok += 1;
+    });
+    document.querySelectorAll("#zones .zone").forEach(function (z) {
+      var inside = z.querySelectorAll(".chip");
+      var allRight = inside.length > 0 && Array.prototype.every.call(inside, function (c) {
+        return c.dataset.cat === z.dataset.cat;
+      });
+      z.classList.toggle("correct", allRight && inside.length === 1);
+    });
+    if (ok === chips.length) {
+      Surface.showFeedback(fb, "ok", "全對！上游侵蝕強、下游堆積；凹岸侵蝕、凸岸堆積；海蝕崖是海浪侵蝕，沙灘是海浪堆積。");
+      return;
+    }
+    var extra = "";
+    var cut = document.querySelector('.chip[data-cat="cut"]');
+    var point = document.querySelector('.chip[data-cat="point"]');
+    if (cut.closest(".zone") && cut.closest(".zone").dataset.cat === "point" ||
+        point.closest(".zone") && point.closest(".zone").dataset.cat === "cut") {
+      extra = "凹岸和凸岸容易搞混：凹岸在彎道外側，水流急，會被侵蝕；凸岸在內側，水流慢，會堆積。";
+    }
+    var cliff = document.querySelector('.chip[data-cat="cliff"]');
+    var beach = document.querySelector('.chip[data-cat="beach"]');
+    if (cliff.closest(".zone") && cliff.closest(".zone").dataset.cat === "beach" ||
+        beach.closest(".zone") && beach.closest(".zone").dataset.cat === "cliff") {
+      extra += "海蝕崖是侵蝕，沙灘是堆積。";
+    }
+    Surface.showFeedback(fb, "bad", "對了 " + ok + "／" + chips.length + "。紅框再調整。" + extra);
+  });
+  document.getElementById("resetLand").addEventListener("click", function () {
+    bins.reset();
+    document.getElementById("landFb").className = "feedback";
+  });
+
+  var quiz = document.getElementById("quiz");
+  Surface.bindQuiz(quiz);
+  quiz.addEventListener("quiz-done", function () {
+    document.getElementById("allDone").hidden = false;
+  });
+})();
+</script>
+</body>
+</html>
