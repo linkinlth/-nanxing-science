@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>化石形成｜地表組成</title>
+<link rel="stylesheet" href="surface.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html">🐚 化石形成</a>
+  <a class="chip" href="index.html">四個操作</a>
+  <a class="chip" href="../../index.html">回首頁</a>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <span class="badge">第三段 · 地表組成</span>
+    <h1>化石是怎麼留下的？</h1>
+    <p class="lead">化石是古代生物的遺體，或牠們活動留下的痕跡，例如腳印。按「下一步」看故事，也可以按「自動播放」。</p>
+  </section>
+
+  <section class="task">
+    <h2 id="stepTitle">第 1 步　生物死亡</h2>
+    <div class="story" id="story" data-step="0">
+      <svg viewBox="0 0 800 360" role="img" aria-label="化石形成的五個步驟">
+        <g class="panel p0">
+          <rect width="800" height="360" fill="#7ec4e4"/>
+          <ellipse cx="400" cy="300" rx="360" ry="70" fill="#e6d3a8"/>
+          <path d="M300 230 Q 400 150 500 230 Q 400 270 300 230 Z" fill="#f4efe4" stroke="#8a7560" stroke-width="4"/>
+          <path d="M330 230 Q 400 190 470 230" fill="none" stroke="#c4b39a" stroke-width="3"/>
+          <text x="40" y="48" fill="#143e5c" font-size="28" font-weight="700">生物死亡，沉到水底</text>
+        </g>
+        <g class="panel p1">
+          <rect width="800" height="360" fill="#6aa8c8"/>
+          <ellipse cx="400" cy="250" rx="300" ry="80" fill="#c4a574"/>
+          <ellipse cx="400" cy="210" rx="240" ry="50" fill="#a98456"/>
+          <path d="M330 230 Q 400 190 470 230 Q 400 250 330 230 Z" fill="#f4efe4" stroke="#8a7560" stroke-width="3"/>
+          <text x="40" y="48" fill="#143e5c" font-size="28" font-weight="700">被泥沙掩埋</text>
+        </g>
+        <g class="panel p2">
+          <rect width="800" height="360" fill="#efe6d4"/>
+          <rect x="80" y="70" width="640" height="48" fill="#d7c4a0"/>
+          <rect x="80" y="118" width="640" height="48" fill="#c6aa78"/>
+          <rect x="80" y="166" width="640" height="48" fill="#b8956a"/>
+          <rect x="80" y="214" width="640" height="48" fill="#a98456"/>
+          <rect x="80" y="262" width="640" height="48" fill="#8d6b42"/>
+          <path d="M340 250 Q 400 214 460 250 Q 400 276 340 250 Z" fill="#f7f1e4" stroke="#6a5438" stroke-width="3"/>
+          <text x="100" y="48" fill="#5a3e1b" font-size="28" font-weight="700">泥沙層層壓成沉積岩</text>
+        </g>
+        <g class="panel p3">
+          <rect width="800" height="360" fill="#e7d7bc"/>
+          <rect x="160" y="70" width="480" height="230" rx="12" fill="#a88862" stroke="#6e5438" stroke-width="4"/>
+          <path d="M300 190 Q 400 120 500 190 Q 400 240 300 190 Z" fill="#e7d3a4" stroke="#5c4630" stroke-width="4"/>
+          <path d="M330 190 Q 400 155 470 190" fill="none" stroke="#8a6a48" stroke-width="3"/>
+          <text x="175" y="52" fill="#5a3e1b" font-size="28" font-weight="700">遺體或痕跡留在岩石裡</text>
+        </g>
+        <g class="panel p4">
+          <rect width="800" height="360" fill="#b9dff3"/>
+          <circle cx="680" cy="60" r="28" fill="#f5c542"/>
+          <polygon points="40,300 760,300 760,360 40,360" fill="#8fbf78"/>
+          <g transform="rotate(-14 400 230)">
+            <rect x="120" y="130" width="560" height="40" fill="#d7c4a0"/>
+            <rect x="120" y="170" width="560" height="40" fill="#c6aa78"/>
+            <rect x="120" y="210" width="560" height="40" fill="#a98456"/>
+            <rect x="120" y="250" width="560" height="40" fill="#8d6b42"/>
+            <path d="M300 210 Q 400 140 500 210 Q 400 268 300 210 Z" fill="#f7f1e4" stroke="#5c4630" stroke-width="4"/>
+            <path d="M340 210 Q 400 175 460 210" fill="none" stroke="#8a6a48" stroke-width="3"/>
+          </g>
+          <text x="40" y="48" fill="#143e5c" font-size="28" font-weight="700">地殼抬升，化石露出地表</text>
+        </g>
+      </svg>
+    </div>
+    <p id="stepText" class="hook">生物死亡後，遺體沉到水底。有些化石不是骨頭，而是腳印這類活動痕跡。</p>
+    <div class="dots" id="dots">
+      <button type="button" class="btn-ghost on" data-step="0">1</button>
+      <button type="button" class="btn-ghost" data-step="1">2</button>
+      <button type="button" class="btn-ghost" data-step="2">3</button>
+      <button type="button" class="btn-ghost" data-step="3">4</button>
+      <button type="button" class="btn-ghost" data-step="4">5</button>
+    </div>
+    <div class="btn-row">
+      <button type="button" class="btn-ghost" id="prevStep">上一步</button>
+      <button type="button" class="btn-primary" id="nextStep">下一步</button>
+      <button type="button" class="btn-warn" id="playBtn">自動播放</button>
+    </div>
+  </section>
+
+  <section class="task">
+    <h2>為什麼化石大多在沉積岩裡？</h2>
+    <p>泥沙堆成沉積岩時，沒有岩漿那麼熱，生物的遺體或腳印比較留得下來。</p>
+    <p>火成岩是岩漿冷卻成的，溫度太高，生物很難留下來。變質岩形成時又熱又被用力擠壓，化石多半也會被破壞。所以我們找到的化石，大多在沉積岩中。</p>
+    <article class="q-card" id="rockQ" data-ok="b" data-okmsg="答對！化石大多在沉積岩裡，因為形成時沒有那麼熱，遺體或痕跡比較留得住。">
+      <p class="stem">化石大多出現在哪一種岩石？</p>
+      <div class="options">
+        <button type="button" data-v="a">火成岩</button>
+        <button type="button" data-v="b">沉積岩</button>
+        <button type="button" data-v="c">變質岩</button>
+      </div>
+      <div class="feedback" role="status"></div>
+      <p class="why" hidden>火成岩來自高溫岩漿，生物會被毀掉。變質岩要經過很高的溫度和壓力，化石多半留不住。沉積岩是泥沙在比較低的溫度下層層壓成的，所以化石大多出現在沉積岩中。</p>
+    </article>
+  </section>
+
+  <section class="task">
+    <h2>把順序排好</h2>
+    <p>最上面最先發生。第 3 步和第 4 步緊接在一起：泥沙壓成沉積岩時，遺體或痕跡就被保存成化石。按住「拖」，或按「上」「下」。</p>
+    <ul class="rank" id="rank">
+      <li data-id="die"><span class="grab">拖</span><span class="label">生物死亡</span><button type="button" class="btn-ghost move" data-dir="-1" aria-label="往上">上</button><button type="button" class="btn-ghost move" data-dir="1" aria-label="往下">下</button></li>
+      <li data-id="bury"><span class="grab">拖</span><span class="label">被泥沙掩埋</span><button type="button" class="btn-ghost move" data-dir="-1" aria-label="往上">上</button><button type="button" class="btn-ghost move" data-dir="1" aria-label="往下">下</button></li>
+      <li data-id="rock"><span class="grab">拖</span><span class="label">層層堆積成沉積岩</span><button type="button" class="btn-ghost move" data-dir="-1" aria-label="往上">上</button><button type="button" class="btn-ghost move" data-dir="1" aria-label="往下">下</button></li>
+      <li data-id="fossil"><span class="grab">拖</span><span class="label">保存成化石</span><button type="button" class="btn-ghost move" data-dir="-1" aria-label="往上">上</button><button type="button" class="btn-ghost move" data-dir="1" aria-label="往下">下</button></li>
+      <li data-id="uplift"><span class="grab">拖</span><span class="label">地殼抬升，露出地表</span><button type="button" class="btn-ghost move" data-dir="-1" aria-label="往上">上</button><button type="button" class="btn-ghost move" data-dir="1" aria-label="往下">下</button></li>
+    </ul>
+    <div class="btn-row">
+      <button type="button" class="btn-primary" id="checkOrder">檢查順序</button>
+      <button type="button" class="btn-ghost" id="reshuffle">重新排</button>
+      <button type="button" class="btn-ghost" id="replay">再看一次動畫</button>
+    </div>
+    <div class="feedback" id="orderFb" role="status"></div>
+    <button type="button" class="btn-warn" id="showOrder" hidden style="margin-top:10px">看正確順序</button>
+  </section>
+
+  <nav class="footer-links">
+    <a class="btn btn-ghost" href="weathering.html">上一個：風化與土壤</a>
+    <a class="btn btn-ok" href="review.html">下一個：單元統整</a>
+  </nav>
+  <p class="privacy">不用登入。作答只留在畫面上，不會記錄姓名，也不會送出。</p>
+</main>
+<script src="surface.js"></script>
+<script>
+(function () {
+  var STEPS = [
+    { title: "第 1 步　生物死亡", text: "生物死亡後，遺體沉到水底。有些化石不是骨頭，而是腳印這類活動痕跡。" },
+    { title: "第 2 步　被泥沙掩埋", text: "泥沙蓋住遺體或痕跡。蓋得快一點，比較不會被吃掉或被水沖走。" },
+    { title: "第 3 步　層層堆積成沉積岩", text: "上面的泥沙愈堆愈厚，把下面壓緊、變硬，形成沉積岩。" },
+    { title: "第 4 步　保存成化石", text: "遺體或痕跡留在沉積岩裡，就成為化石。這一步是在變成沉積岩的時候一起發生的。" },
+    { title: "第 5 步　地殼抬升，露出地表", text: "地殼抬升以後，上面的岩層被風化、侵蝕掉，化石才露出地表，我們才找得到。" }
+  ];
+  var CORRECT = ["die", "bury", "rock", "fossil", "uplift"];
+  var NAMES = { die: "生物死亡", bury: "被泥沙掩埋", rock: "層層堆積成沉積岩", fossil: "保存成化石", uplift: "地殼抬升，露出地表" };
+  var step = 0;
+  var timer = null;
+  var fails = 0;
+  var story = document.getElementById("story");
+
+  function show(i) {
+    step = Math.max(0, Math.min(STEPS.length - 1, i));
+    story.dataset.step = String(step);
+    document.getElementById("stepTitle").textContent = STEPS[step].title;
+    document.getElementById("stepText").textContent = STEPS[step].text;
+    document.querySelectorAll("#dots button").forEach(function (btn, n) {
+      btn.classList.toggle("on", n === step);
+      btn.classList.toggle("btn-primary", n === step);
+      btn.classList.toggle("btn-ghost", n !== step);
+    });
+  }
+
+  function stopPlay() {
+    if (timer) clearInterval(timer);
+    timer = null;
+    document.getElementById("playBtn").textContent = "自動播放";
+  }
+
+  document.getElementById("nextStep").addEventListener("click", function () {
+    stopPlay();
+    show(step + 1);
+  });
+  document.getElementById("prevStep").addEventListener("click", function () {
+    stopPlay();
+    show(step - 1);
+  });
+  document.getElementById("dots").addEventListener("click", function (e) {
+    var btn = e.target.closest("[data-step]");
+    if (!btn) return;
+    stopPlay();
+    show(Number(btn.dataset.step));
+  });
+  document.getElementById("playBtn").addEventListener("click", function () {
+    if (timer) { stopPlay(); return; }
+    this.textContent = "停止播放";
+    timer = setInterval(function () {
+      if (step >= STEPS.length - 1) { stopPlay(); return; }
+      show(step + 1);
+    }, 2200);
+  });
+
+  var sorter = Surface.bindReorder(document.getElementById("rank"));
+  sorter.shuffle(CORRECT);
+  Surface.bindQuiz(document.getElementById("rockQ").parentElement);
+
+  document.getElementById("checkOrder").addEventListener("click", function () {
+    var current = sorter.order();
+    var fb = document.getElementById("orderFb");
+    if (current.join(",") === CORRECT.join(",")) {
+      Surface.showFeedback(fb, "ok", "排對了！生物死亡後被泥沙掩埋，層層壓成沉積岩時保存成化石，地殼抬升後才露出地表。化石大多在沉積岩裡，因為那裡沒有岩漿那麼熱。");
+      return;
+    }
+    fails += 1;
+    var index = {};
+    CORRECT.forEach(function (id, i) { index[id] = i; });
+    var msg = "順序還不對。可以再看一次動畫。";
+    for (var i = 0; i < current.length - 1; i++) {
+      if (index[current[i]] > index[current[i + 1]]) {
+        msg = "「" + NAMES[current[i + 1]] + "」應該排在「" + NAMES[current[i]] + "」上面。";
+        if ((current[i] === "fossil" && current[i + 1] === "rock") || (current[i] === "rock" && current[i + 1] === "fossil")) {
+          msg += "要先有泥沙層層堆積、壓成沉積岩，遺體或痕跡才會留在岩石裡變成化石。這兩步緊接在一起。";
+        }
+        break;
+      }
+    }
+    Surface.showFeedback(fb, "bad", msg);
+    if (fails >= 2) document.getElementById("showOrder").hidden = false;
+  });
+
+  document.getElementById("reshuffle").addEventListener("click", function () {
+    sorter.shuffle(CORRECT);
+    document.getElementById("orderFb").className = "feedback";
+  });
+  document.getElementById("replay").addEventListener("click", function () {
+    stopPlay();
+    show(0);
+    story.scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+  document.getElementById("showOrder").addEventListener("click", function () {
+    sorter.setOrder(CORRECT);
+    Surface.showFeedback(document.getElementById("orderFb"), "info", "正確順序已排好：生物死亡 → 被泥沙掩埋 → 層層堆積成沉積岩 → 保存成化石 → 地殼抬升，露出地表。保存成化石是在變成沉積岩時一起發生的。");
+  });
+
+  show(0);
+})();
+</script>
+</body>
+</html>

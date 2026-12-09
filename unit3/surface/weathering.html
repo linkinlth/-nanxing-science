@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>風化與土壤｜地表組成</title>
+<link rel="stylesheet" href="surface.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html">🌱 風化與土壤</a>
+  <a class="chip" href="index.html">四個操作</a>
+  <a class="chip" href="../../index.html">回首頁</a>
+</header>
+<main class="wrap">
+  <section class="hero">
+    <span class="badge">第三段 · 地表組成</span>
+    <h1>岩石怎麼變成土壤？</h1>
+    <p class="lead">風化是岩石還在原地，慢慢碎掉。碎屑被水帶走，才叫侵蝕和搬運。</p>
+    <p>用手指左右拖曳滑桿，或按「＋」「－」，看水、日夜溫差、植物根怎樣讓岩石裂開。畫面上是快轉，大自然要很久很久。</p>
+  </section>
+
+  <section class="task">
+    <h2>調整風化的原因</h2>
+    <div class="scene-box">
+      <svg id="scene" viewBox="0 0 800 440" data-water="0" data-temp="0" data-root="0" data-break="0" data-soil="0" data-ice="0" data-leaf="0" data-bug="0" data-petal="0" role="img" aria-label="岩石風化變成土壤的動畫">
+        <defs>
+          <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#9fd0ea"/>
+            <stop offset="70%" stop-color="#e7f4fb"/>
+          </linearGradient>
+          <linearGradient id="rockG" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#c3b2a2"/>
+            <stop offset="100%" stop-color="#6e5d52"/>
+          </linearGradient>
+        </defs>
+        <rect width="800" height="440" fill="url(#skyG)"/>
+        <ellipse cx="400" cy="390" rx="360" ry="62" fill="#d2bc96"/>
+        <ellipse cx="400" cy="404" rx="300" ry="40" fill="#b89a6e"/>
+        <circle class="sun" cx="710" cy="64" r="34" fill="#f5c542"/>
+        <g class="moon">
+          <circle cx="630" cy="72" r="24" fill="#f7fbff"/>
+          <circle cx="642" cy="64" r="18" fill="#d7e6f4"/>
+        </g>
+        <g class="rain" fill="none" stroke="#2f86b8" stroke-width="4" stroke-linecap="round">
+          <path d="M60 30 l-14 36 M110 18 l-14 36 M160 40 l-14 36 M220 16 l-14 36 M280 34 l-14 36 M340 12 l-14 36 M500 28 l-14 36 M560 14 l-14 36 M40 70 l-14 36 M200 70 l-14 36 M430 24 l-14 36"/>
+        </g>
+        <g class="plant">
+          <path d="M148 330 C 190 300, 230 270, 280 230" fill="none" stroke="#6b4a28" stroke-width="8" stroke-linecap="round"/>
+          <path d="M148 332 C 200 330, 240 300, 300 268" fill="none" stroke="#6b4a28" stroke-width="5" stroke-linecap="round"/>
+          <rect x="136" y="248" width="18" height="90" rx="8" fill="#6a4324"/>
+          <circle cx="145" cy="228" r="40" fill="#3d7a4a"/>
+          <circle cx="112" cy="252" r="26" fill="#4f8d5c"/>
+          <circle cx="176" cy="254" r="24" fill="#2f6b40"/>
+        </g>
+        <g class="halves">
+          <polygon class="left" points="230,300 248,210 310,168 392,188 378,250 400,310 330,348 248,332" fill="url(#rockG)" stroke="#4e433c" stroke-width="4" stroke-linejoin="round"/>
+          <polygon class="right" points="408,196 486,162 575,198 598,268 560,340 452,348 414,292 392,236" fill="#b5a394" stroke="#4e433c" stroke-width="4" stroke-linejoin="round"/>
+          <polygon points="268,248 286,236 278,258" fill="#d9cfc4"/>
+          <polygon points="500,230 522,220 514,246" fill="#d9cfc4"/>
+          <polygon points="340,300 358,292 350,316" fill="#6d5e54"/>
+        </g>
+        <g class="cracks" fill="none" stroke="#2a241f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+          <path class="c1" d="M392 188 L 378 250 L 408 310"/>
+          <path class="c2" d="M310 200 L 340 250 L 318 310"/>
+          <path class="c3" d="M500 190 L 470 250 L 520 320"/>
+          <path class="c4" d="M270 240 L 248 290"/>
+        </g>
+        <g class="ice">
+          <polygon points="392,236 404,214 416,236 404,258" fill="#f4fbff" stroke="#6eadd4" stroke-width="2"/>
+          <polygon points="456,262 468,244 480,262 468,280" fill="#f4fbff" stroke="#6eadd4" stroke-width="2"/>
+        </g>
+        <g class="pebbles">
+          <ellipse cx="286" cy="360" rx="18" ry="11" fill="#7d6c5e"/>
+          <ellipse cx="330" cy="372" rx="12" ry="8" fill="#948476"/>
+          <ellipse cx="520" cy="366" rx="16" ry="10" fill="#7d6c5e"/>
+          <ellipse cx="560" cy="378" rx="10" ry="7" fill="#a08c7c"/>
+        </g>
+        <g class="leaf">
+          <ellipse cx="300" cy="348" rx="22" ry="10" fill="#c45b2d" transform="rotate(-20 300 348)"/>
+          <ellipse cx="318" cy="356" rx="16" ry="8" fill="#e0a040" transform="rotate(15 318 356)"/>
+        </g>
+        <g class="bug">
+          <ellipse cx="470" cy="352" rx="16" ry="8" fill="#6b4428"/>
+          <circle cx="458" cy="350" r="5" fill="#5a3a22"/>
+        </g>
+        <g class="petal">
+          <circle cx="390" cy="344" r="7" fill="#e07aa0"/>
+          <circle cx="404" cy="350" r="6" fill="#f0b4c8"/>
+        </g>
+        <g class="soil">
+          <ellipse cx="410" cy="368" rx="200" ry="42" fill="#6b4423"/>
+          <ellipse cx="410" cy="356" rx="170" ry="30" fill="#8d5a32"/>
+          <ellipse cx="410" cy="346" rx="130" ry="18" fill="#3e2a1c"/>
+          <path d="M430 340 C 430 300, 400 286, 388 260" fill="none" stroke="#2e9e5b" stroke-width="5" stroke-linecap="round"/>
+          <ellipse cx="382" cy="256" rx="14" ry="8" fill="#3d9a55" transform="rotate(-35 382 256)"/>
+          <ellipse cx="404" cy="268" rx="12" ry="7" fill="#67b56a" transform="rotate(25 404 268)"/>
+        </g>
+      </svg>
+    </div>
+    <p id="sceneCaption" class="hook" role="status">岩石還很完整。把因素調高，看它怎麼裂。</p>
+
+    <div class="factor">
+      <span class="factor-name" id="labWater">雨水與結冰</span>
+      <span class="factor-help">水滲進裂縫，結冰時體積變大，會把岩石撐開。</span>
+      <div class="factor-row">
+        <button type="button" id="waterMinus" aria-label="減少雨水與結冰">－</button>
+        <input id="water" type="range" min="0" max="3" step="1" value="0" aria-labelledby="labWater">
+        <button type="button" id="waterPlus" aria-label="增加雨水與結冰">＋</button>
+        <span class="meter" id="waterMeter">0</span>
+      </div>
+    </div>
+    <div class="factor">
+      <span class="factor-name" id="labTemp">日夜溫差</span>
+      <span class="factor-help">白天晒熱會膨脹，晚上變冷會收縮，一再重複就產生裂縫。</span>
+      <div class="factor-row">
+        <button type="button" id="tempMinus" aria-label="減少日夜溫差">－</button>
+        <input id="temp" type="range" min="0" max="3" step="1" value="0" aria-labelledby="labTemp">
+        <button type="button" id="tempPlus" aria-label="增加日夜溫差">＋</button>
+        <span class="meter" id="tempMeter">0</span>
+      </div>
+    </div>
+    <div class="factor">
+      <span class="factor-name" id="labRoot">植物根部</span>
+      <span class="factor-help">根伸進裂縫，愈長愈粗，把岩石撐裂。</span>
+      <div class="factor-row">
+        <button type="button" id="rootMinus" aria-label="減少植物根部">－</button>
+        <input id="root" type="range" min="0" max="3" step="1" value="0" aria-labelledby="labRoot">
+        <button type="button" id="rootPlus" aria-label="增加植物根部">＋</button>
+        <span class="meter" id="rootMeter">0</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="task" id="organicBox">
+    <h2>加入生物遺骸</h2>
+    <p id="organicHint">岩石碎得夠細以後，再把枯葉、小動物遺骸和落花加進去。</p>
+    <div class="btn-row">
+      <button type="button" class="btn-warn" id="add-leaf" disabled>加入枯葉</button>
+      <button type="button" class="btn-warn" id="add-bug" disabled>加入小動物遺骸</button>
+      <button type="button" class="btn-warn" id="add-petal" disabled>加入落花</button>
+    </div>
+    <div class="note" id="soilNote" hidden>土壤是岩石風化後的碎屑，加上生物遺骸分解後的物質，經過很長時間形成的。動物和植物都需要土壤。</div>
+  </section>
+
+  <section class="task" id="quiz" hidden>
+    <h2>小測驗</h2>
+    <p class="hint">點一個答案。答錯會出現解說，可以再選一次。</p>
+    <article class="q-card" data-ok="a" data-okmsg="答對！在原地慢慢碎掉，叫風化。">
+      <p class="stem">1. 岩石在原地因為日晒、雨淋、結冰或植物根而慢慢碎裂，這叫什麼？</p>
+      <div class="options">
+        <button type="button" data-v="a">風化</button>
+        <button type="button" data-v="b">堆積</button>
+        <button type="button" data-v="c">變成化石</button>
+      </div>
+      <div class="feedback" role="status"></div>
+      <p class="why" hidden>這種還在原地慢慢碎裂的現象叫風化。碎屑被水帶走才是侵蝕和搬運；沉到別的地方才是堆積。變成化石是另一件事。</p>
+    </article>
+    <article class="q-card" data-ok="b" data-okmsg="答對！土壤裡有岩石碎屑，也有生物遺骸。">
+      <p class="stem">2. 土壤主要是由什麼組成的？</p>
+      <div class="options">
+        <button type="button" data-v="a">只有海水</button>
+        <button type="button" data-v="b">岩石碎屑和生物遺骸</button>
+        <button type="button" data-v="c">岩漿一下子冷卻變成的</button>
+      </div>
+      <div class="feedback" role="status"></div>
+      <p class="why" hidden>土壤是岩石風化後的碎屑，再加上枯枝落葉、動物遺骸分解後的物質。岩漿冷卻變成的是火成岩，不是土壤。</p>
+    </article>
+    <article class="q-card" data-ok="b" data-okmsg="答對！根會把裂縫撐得更大。">
+      <p class="stem">3. 植物的根伸進岩石裂縫，岩石會怎樣？</p>
+      <div class="options">
+        <button type="button" data-v="a">被根黏回一整塊，變得更硬</button>
+        <button type="button" data-v="b">被根撐開，裂得更厲害</button>
+        <button type="button" data-v="c">根和岩石碎裂沒有關係</button>
+      </div>
+      <div class="feedback" role="status"></div>
+      <p class="why" hidden>根愈長愈粗，會把裂縫撐大，岩石就更易碎裂。這也是風化的一種原因。</p>
+    </article>
+    <p class="score" aria-live="polite"></p>
+  </section>
+
+  <nav class="footer-links">
+    <a class="btn btn-ghost" href="hardness.html">上一個：礦物硬度</a>
+    <a class="btn btn-ok" href="fossil.html">下一個：化石形成</a>
+  </nav>
+  <p class="privacy">不用登入。作答只留在畫面上，不會記錄姓名，也不會送出。</p>
+</main>
+<script src="surface.js"></script>
+<script>
+(function () {
+  var scene = document.getElementById("scene");
+  var vals = { water: 0, temp: 0, root: 0 };
+  var added = { leaf: false, bug: false, petal: false };
+  var quizReady = false;
+
+  function level() { return vals.water + vals.temp + vals.root; }
+
+  function render() {
+    var lv = level();
+    var br = lv === 0 ? 0 : lv < 3 ? 1 : lv < 5 ? 2 : lv < 7 ? 3 : 4;
+    scene.dataset.water = String(vals.water);
+    scene.dataset.temp = String(vals.temp);
+    scene.dataset.root = String(vals.root);
+    scene.dataset.break = String(br);
+    scene.dataset.ice = vals.water >= 2 && br >= 1 ? "1" : "0";
+    document.getElementById("waterMeter").textContent = String(vals.water);
+    document.getElementById("tempMeter").textContent = String(vals.temp);
+    document.getElementById("rootMeter").textContent = String(vals.root);
+    document.getElementById("water").value = String(vals.water);
+    document.getElementById("temp").value = String(vals.temp);
+    document.getElementById("root").value = String(vals.root);
+
+    var cap = document.getElementById("sceneCaption");
+    var open = lv >= 5;
+    ["add-leaf", "add-bug", "add-petal"].forEach(function (id) {
+      var key = id.slice(4);
+      document.getElementById(id).disabled = !open || added[key];
+    });
+    if (scene.dataset.soil === "1") {
+      cap.textContent = "形成土壤了。岩石碎屑和生物遺骸混在一起，經過很長時間就變成土壤。";
+    } else if (!open) {
+      cap.textContent = lv === 0
+        ? "岩石還很完整。把因素調高，看它怎麼裂。"
+        : "開始風化了。再把水、溫差或植物根調高一點，岩石才會碎成可以變成土壤的碎屑。";
+      document.getElementById("organicHint").textContent = "岩石碎得夠細以後，再把枯葉、小動物遺骸和落花加進去。";
+    } else {
+      var n = (added.leaf ? 1 : 0) + (added.bug ? 1 : 0) + (added.petal ? 1 : 0);
+      cap.textContent = n === 0
+        ? "岩石碎成小石、砂和泥了。接著加入生物遺骸。"
+        : "已加入 " + n + " 種生物遺骸。三種都加進去，就會形成土壤。";
+    }
+  }
+
+  function setFactor(key, value) {
+    vals[key] = Math.max(0, Math.min(3, value));
+    render();
+  }
+
+  [["water", "water"], ["temp", "temp"], ["root", "root"]].forEach(function (pair) {
+    var key = pair[0];
+    document.getElementById(key).addEventListener("input", function (e) {
+      setFactor(key, Number(e.target.value));
+    });
+    document.getElementById(key + "Plus").addEventListener("click", function () {
+      setFactor(key, vals[key] + 1);
+    });
+    document.getElementById(key + "Minus").addEventListener("click", function () {
+      setFactor(key, vals[key] - 1);
+    });
+  });
+
+  function addOrganic(key) {
+    if (level() < 5 || added[key]) return;
+    added[key] = true;
+    scene.dataset[key] = "1";
+    var doneLabel = { leaf: "已加入枯葉", bug: "已加入小動物遺骸", petal: "已加入落花" };
+    document.getElementById("add-" + key).textContent = doneLabel[key];
+    if (added.leaf && added.bug && added.petal) {
+      scene.dataset.soil = "1";
+      document.getElementById("soilNote").hidden = false;
+      if (!quizReady) {
+        quizReady = true;
+        var quiz = document.getElementById("quiz");
+        quiz.hidden = false;
+        Surface.bindQuiz(quiz);
+        quiz.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+    render();
+  }
+
+  document.getElementById("add-leaf").addEventListener("click", function () { addOrganic("leaf"); });
+  document.getElementById("add-bug").addEventListener("click", function () { addOrganic("bug"); });
+  document.getElementById("add-petal").addEventListener("click", function () { addOrganic("petal"); });
+
+  render();
+})();
+</script>
+</body>
+</html>

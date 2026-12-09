@@ -79,6 +79,26 @@
     font-weight: 600;
     color: var(--muted);
   }
+  .lesson-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  @media (max-width: 640px) {
+    .lesson-grid { grid-template-columns: 1fr; }
+  }
+  a.card.lesson {
+    min-height: 124px;
+    margin-top: 0;
+    font-size: clamp(20px, 4vw, 24px);
+  }
+  a.card.lesson span {
+    display: block;
+    margin-top: 6px;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--muted);
+  }
   .note {
     margin-top: 14px;
     font-size: 16px;
@@ -90,6 +110,15 @@
 <main>
   <h1>南興國小 六甲自然</h1>
   <a class="card" href="unit3/">第三單元 變動的大地｜啟動教學</a>
+  <section>
+    <h2>第三段　地表組成 · 今天的操作</h2>
+    <div class="lesson-grid">
+      <a class="card lesson" href="unit3/surface/hardness.html">1　礦物硬度<span>兩個兩個互相刻，看有沒有刮痕，再由軟排到硬</span></a>
+      <a class="card lesson" href="unit3/surface/weathering.html">2　風化與土壤<span>拖曳水、日夜溫差和植物根，看岩石碎裂，再加入生物遺骸</span></a>
+      <a class="card lesson" href="unit3/surface/fossil.html">3　化石形成<span>看五步動畫，再把化石形成的順序排好</span></a>
+      <a class="card lesson" href="unit3/surface/review.html">4　單元統整<span>排循環、配河流海岸，再做 5 題自我檢測</span></a>
+    </div>
+  </section>
   <section>
     <h2>每週線上小測驗</h2>
     <a class="card small" href="unit3/quiz/1-1.html">活動1-1 流水改變大地樣貌<span>課後檢核 · 課本 P.70–71</span></a>
