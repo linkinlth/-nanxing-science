@@ -125,33 +125,167 @@ var CAT='<svg viewBox="0 0 120 120" role="img" aria-label="小法喵"><defs><lin
  '<ellipse cx="38" cy="78" rx="6" ry="3.5" fill="#f2a98a" opacity=".7"/><ellipse cx="82" cy="78" rx="6" ry="3.5" fill="#f2a98a" opacity=".7"/></svg>';
 
 /* ====== 語音 / 音效 ====== */
-var voice=null, speaking=false;
+var voice=null, actx=null, audioWarmed=false, gestureUnlocked=false;
+var utterKeep=[], sayTimer=null, speakGen=0, queued=null, clueTimer=null;
+/* iPadOS 13+ 的 Safari 會把自己報成 Mac，要用觸控點數認出來。 */
+var ios=/iPad|iPhone|iPod/.test(navigator.userAgent||'')||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+function setPlayback(){
+  /* iOS 16.4+：playback 才不會被側邊靜音開關關掉。設在建立 AudioContext 之前。 */
+  try{ if(navigator.audioSession&&navigator.audioSession.type!=='playback') navigator.audioSession.type='playback'; }catch(e){}
+}
+setPlayback();
 function pickVoice(){
   if(!('speechSynthesis' in window))return;
-  var vs=speechSynthesis.getVoices();
-  voice=vs.filter(function(v){return /zh[-_]TW|cmn-Hant-TW/i.test(v.lang)})[0]||
-        vs.filter(function(v){return /^zh/i.test(v.lang)})[0]||null;
+  var vs=speechSynthesis.getVoices()||[];
+  function best(list){
+    for(var i=0;i<list.length;i++) if(list[i].localService) return list[i];
+    return list[0]||null;
+  }
+  var tw=vs.filter(function(v){return /zh[-_]TW|cmn-Hant-TW/i.test(v.lang)});
+  var zh=vs.filter(function(v){return /^zh/i.test(v.lang)});
+  voice=best(tw)||best(zh)||null;
 }
 if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
-function say(text,btn){
-  if(!('speechSynthesis' in window)){return false}
-  speechSynthesis.cancel();
-  var u=new SpeechSynthesisUtterance(text.replace(/[！!]/g,'！'));
-  u.lang='zh-TW';if(voice)u.voice=voice;u.rate=.82;u.pitch=1.15;
-  if(btn){btn.classList.add('talking');u.onend=u.onerror=function(){btn.classList.remove('talking')}}
-  speechSynthesis.speak(u);return true;
+function synthBusy(){
+  try{ return !!(speechSynthesis.speaking||speechSynthesis.pending); }
+  catch(e){ try{ return !!speechSynthesis.speaking; }catch(e2){ return false; } }
 }
-function stopSay(){if('speechSynthesis' in window)speechSynthesis.cancel();['#say','#dexSay'].forEach(function(q){var b=$(q);if(b)b.classList.remove('talking')})}
-var actx=null;
+function clearTalking(){
+  var bs=document.querySelectorAll('.talking');
+  for(var i=0;i<bs.length;i++) bs[i].classList.remove('talking');
+}
+function clearClueTimer(){ if(clueTimer){ clearTimeout(clueTimer); clueTimer=null; } }
+function ensureAudio(){
+  setPlayback();
+  try{
+    var Ctx=window.AudioContext||window.webkitAudioContext;
+    if(!Ctx)return;
+    /* 必須在使用者點擊裡建立，iOS 才允許之後 resume。 */
+    if(!actx) actx=new Ctx();
+    if(actx.state!=='running'){ var r=actx.resume(); if(r&&r.catch) r.catch(function(){}); }
+    if(!audioWarmed){
+      var buf=actx.createBuffer(1,1,22050), src=actx.createBufferSource();
+      src.buffer=buf; src.connect(actx.destination); src.start(0);
+      audioWarmed=true;
+    }
+  }catch(e){}
+}
+function gestureEl(e){
+  var n=e&&e.target;
+  if(n&&n.nodeType!==1) n=n.parentElement;
+  return n&&n.closest?n:null;
+}
+function willSpeakTarget(e){
+  var n=gestureEl(e);
+  return !!(n&&n.closest('#goBtn,#say,#dexSay,#mascot,.hear'));
+}
+function flushQueued(){
+  if(!queued) return;
+  var q=queued; queued=null;
+  speakNow(q.text,q.btn);
+}
+/* 點下去就先把音效上下文叫醒。語音改在 click 裡唸，iPad 才算使用者手勢。 */
+function onPointer(){ gestureUnlocked=true; ensureAudio(); }
+function onClick(e){
+  gestureUnlocked=true;
+  ensureAudio();
+  pickVoice();
+  if(willSpeakTarget(e)) return;
+  var n=gestureEl(e);
+  /* 按鈕自己會唸、或會換頁把語音取消。點文字或空白處才把還沒唸的那句補上。 */
+  if(!n||n.closest('button,a')) return;
+  flushQueued();
+}
+document.addEventListener('pointerdown',onPointer,true);
+document.addEventListener('touchstart',onPointer,true);
+document.addEventListener('click',onClick,true);
+function speakNow(text,btn){
+  var gen=++speakGen;
+  if(sayTimer){ clearTimeout(sayTimer); sayTimer=null; }
+  ensureAudio();
+  pickVoice();
+  var u=new SpeechSynthesisUtterance(String(text).replace(/[！!]/g,'！'));
+  u.lang='zh-TW'; u.rate=.82; u.pitch=1.15;
+  /* 壞掉的 voice 物件會讓整句丟出例外、後面都不唸。失敗就改靠 lang。 */
+  if(voice){ try{ u.voice=voice; }catch(e){} }
+  utterKeep.push(u); if(utterKeep.length>12) utterKeep.shift();
+  clearTalking();
+  if(btn){
+    btn.classList.add('talking');
+    u.onend=function(){ if(gen===speakGen) btn.classList.remove('talking'); };
+  }
+  u.onerror=function(ev){
+    if(gen!==speakGen) return;
+    if(btn) btn.classList.remove('talking');
+    /* 還沒被允許出聲時先記著，下一次點擊再唸。取消造成的 interrupted 不要重唸。 */
+    if(ios&&ev&&ev.error==='not-allowed') queued={text:text,btn:btn};
+  };
+  function start(){
+    if(gen!==speakGen) return;
+    try{ if(speechSynthesis.paused) speechSynthesis.resume(); }catch(e){}
+    try{ speechSynthesis.speak(u); }
+    catch(e){ if(btn) btn.classList.remove('talking'); return; }
+    try{ if(speechSynthesis.paused) speechSynthesis.resume(); }catch(e){}
+  }
+  /* WebKit：沒在唸時呼叫 cancel()，或 cancel() 後立刻 speak()，下一句會被吃掉。 */
+  if(synthBusy()){
+    try{ speechSynthesis.cancel(); }catch(e){}
+    sayTimer=setTimeout(start,125);
+  }else start();
+}
+function say(text,btn){
+  if(!('speechSynthesis' in window)) return false;
+  try{
+    /* #game 進頁就會唸線索，那時還沒有點擊，iPad 會直接丟掉。先排著，等第一下。 */
+    if(ios&&!gestureUnlocked){ queued={text:text,btn:btn}; return true; }
+    queued=null;
+    speakNow(text,btn);
+  }catch(e){}
+  return true;
+}
+function sayClue(text){
+  clearClueTimer();
+  /* iPad 不允許在 setTimeout 裡才第一次開口，所以在這個點擊裡直接唸。 */
+  if(ios){ say(text); return; }
+  clueTimer=setTimeout(function(){clueTimer=null;say(text)},350);
+}
+function stopSay(){
+  speakGen++;
+  if(sayTimer){ clearTimeout(sayTimer); sayTimer=null; }
+  clearClueTimer();
+  queued=null;
+  try{
+    if('speechSynthesis' in window){
+      if(synthBusy()) speechSynthesis.cancel();
+      if(speechSynthesis.paused) speechSynthesis.resume();
+    }
+  }catch(e){}
+  clearTalking();
+}
+/* iPad 上一段話大約 15 秒會被系統暫停，唸長一點的圖鑑時要定期叫醒。 */
+if(ios&&'speechSynthesis' in window){
+  setInterval(function(){
+    try{
+      if(speechSynthesis.speaking&&!speechSynthesis.paused){
+        speechSynthesis.pause(); speechSynthesis.resume();
+      }
+    }catch(e){}
+  },10000);
+}
 function tone(freqs,dur){
   try{
-    actx=actx||new (window.AudioContext||window.webkitAudioContext)();
-    var t=actx.currentTime;
-    freqs.forEach(function(f,i){
-      var o=actx.createOscillator(),g=actx.createGain();o.type='triangle';o.frequency.value=f;
-      g.gain.setValueAtTime(0,t+i*dur);g.gain.linearRampToValueAtTime(.18,t+i*dur+.02);g.gain.exponentialRampToValueAtTime(.001,t+i*dur+dur);
-      o.connect(g);g.connect(actx.destination);o.start(t+i*dur);o.stop(t+i*dur+dur+.05);
-    });
+    ensureAudio();
+    if(!actx) return;
+    var play=function(){
+      var t=actx.currentTime;
+      freqs.forEach(function(f,i){
+        var o=actx.createOscillator(),g=actx.createGain();o.type='triangle';o.frequency.value=f;
+        g.gain.setValueAtTime(0,t+i*dur);g.gain.linearRampToValueAtTime(.18,t+i*dur+.02);g.gain.exponentialRampToValueAtTime(.001,t+i*dur+dur);
+        o.connect(g);g.connect(actx.destination);o.start(t+i*dur);o.stop(t+i*dur+dur+.05);
+      });
+    };
+    if(actx.state==='running') play();
+    else{ var r=actx.resume(); if(r&&r.then) r.then(play).catch(function(){}); else play(); }
   }catch(e){}
 }
 function confetti(){
@@ -376,7 +510,7 @@ function newRound(){
   var opts=shuffle(others.concat([s]));
   box.innerHTML='';
   var clue=el('div','clue','<div class="q">'+s.clue+'<br>我是哪一個？</div>');
-  var hear=el('button','hear','🔊 聽一聽');hear.addEventListener('click',function(){say(s.clue+'我是哪一個？',hear)});
+  var hear=el('button','hear','🔊 聽一聽');hear.addEventListener('click',function(){clearClueTimer();say(s.clue+'我是哪一個？',hear)});
   clue.appendChild(hear);box.appendChild(clue);
   var grid=el('div','opts');
   opts.forEach(function(o){
@@ -385,14 +519,15 @@ function newRound(){
       if(o.id===s.id){tone([523,659,784,1047],.12);
         if(stamps.indexOf(s.id)<0){stamps.push(s.id);save('egy_stamps',stamps)}
         renderPassport(s.id);confetti();showWin(s)}
-      else{b.classList.add('wrong');tone([220],.25);mascotSay('再找找看！');setTimeout(function(){b.classList.remove('wrong')},500)}
+      else{b.classList.add('wrong');tone([220],.25);mascotSay('再找找看！');flushQueued();setTimeout(function(){b.classList.remove('wrong')},500)}
     });
     grid.appendChild(b);
   });
   box.appendChild(grid);
-  setTimeout(function(){say(s.clue+'我是哪一個？')},350);
+  sayClue(s.clue+'我是哪一個？');
 }
 function showWin(s,again){
+  clearClueTimer();
   var box=$('#gameBox');box.innerHTML='';
   var w=el('div','win','<div class="big-sym">'+sym(s)+'</div><h3>'+(again?'':'找到了！')+s.name+'＝'+s.mean+'</h3><p>'+s.fact+'</p>');
   if(s.peek){w.appendChild(el('div','peek','<img src="'+img(s.peek,true)+'" alt="法老的臉">看看法老的額頭！'))}
@@ -404,6 +539,7 @@ function showWin(s,again){
   say(s.name+'，'+s.mean+'。'+s.fact);
 }
 function showCert(){
+  clearClueTimer();
   var box=$('#gameBox');box.innerHTML='';
   var row=SYMBOLS.map(function(s){return sym(s)}).join('');
   var c=el('div','cert','<h3>🏅 小小探險家證書</h3><p>恭喜你找到 7 個符號！</p><div class="row">'+row+'</div><p>探險家：<input id="nm" maxlength="8" placeholder="寫名字" value="'+(kidName||'').replace(/"/g,'')+'"></p><p>小法喵蓋章 🐱</p>');
@@ -443,5 +579,13 @@ $('#goBtn').addEventListener('click',function(){
   say('歡迎來到古埃及探險島！點一個島，開始探險吧！');
 });
 renderHome();
-if(location.hash&&location.hash!=='#'){history.replaceState(null,'','#')}
+(function openFromHash(){
+  var start=(location.hash||'').replace(/^#/,'');
+  if(start==='game'||start==='diary'||start==='dex'||start==='parents'){
+    $('#welcome').classList.add('hide');
+    go(start,false);
+  }else if(location.hash&&location.hash!=='#'){
+    history.replaceState(null,'','#');
+  }
+})();
 })();
